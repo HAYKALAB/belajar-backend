@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catatan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Catatan</h1>
+    <div class="topbar-right">
+      <span id="userName" class="user-name" hidden></span>
+      <button id="logoutBtn" class="btn btn-ghost" hidden>Keluar</button>
+      <button id="settingsBtn" class="btn btn-ghost" aria-expanded="false" aria-controls="settings">Pengaturan</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="settings" class="card" hidden>
+      <h2>Pengaturan</h2>
+      <form id="settingsForm">
+        <label for="baseUrl">Alamat backend</label>
+        <input id="baseUrl" type="url" placeholder="http://localhost:3000" required>
+        <label class="check">
+          <input id="demoMode" type="checkbox">
+          Mode demo (data disimpan di browser, tanpa backend)
+        </label>
+        <button class="btn btn-primary" type="submit">Simpan</button>
+      </form>
+    </section>
+
+    <div id="alert" class="alert" role="alert" hidden></div>
+
+    <section id="authView" class="card auth" hidden>
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab active" role="tab" aria-selected="true">Masuk</button>
+        <button id="tabRegister" class="tab" role="tab" aria-selected="false">Daftar</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="email" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Masuk</button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <label for="regName">Nama</label>
+        <input id="regName" type="text" autocomplete="name" required>
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" autocomplete="email" required>
+        <label for="regPassword">Password (minimal 6 karakter)</label>
+        <input id="regPassword" type="password" autocomplete="new-password" minlength="6" required>
+        <button class="btn btn-primary" type="submit">Daftar</button>
+      </form>
+    </section>
+
+    <section id="notesView" hidden>
+      <form id="noteForm" class="card">
+        <h2 id="noteFormTitle">Catatan baru</h2>
+        <label for="noteTitle">Judul</label>
+        <input id="noteTitle" type="text" maxlength="200" required>
+        <label for="noteContent">Isi</label>
+        <textarea id="noteContent" rows="4"></textarea>
+        <div class="row">
+          <button class="btn btn-primary" type="submit" id="noteSubmit">Simpan</button>
+          <button class="btn btn-ghost" type="button" id="cancelEdit" hidden>Batal</button>
+        </div>
+      </form>
+
+      <p id="emptyState" class="muted" hidden>Belum ada catatan. Tulis yang pertama di atas.</p>
+      <p id="loadingState" class="muted" hidden>Memuat catatan…</p>
+      <ul id="notesList" class="notes"></ul>
+    </section>
+  </main>
+
+  <template id="noteTpl">
+    <li class="note card">
+      <h3 class="note-title"></h3>
+      <p class="note-content"></p>
+      <div class="note-footer">
+        <span class="note-date muted"></span>
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" data-action="edit">Edit</button>
+          <button class="btn btn-danger btn-sm" data-action="delete">Hapus</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
